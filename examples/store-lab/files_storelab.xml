@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="file" method="upgrade">
+  <name>Store Lab catalogue</name>
+  <version>1.0.0</version>
+  <description>Prepare the Phoca Cart Toys catalogue in a fresh Playground build.</description>
+  <scriptfile>script.php</scriptfile>
+  <fileset/>
+</extension>
