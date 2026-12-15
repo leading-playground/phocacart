@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "phocacart",
+  "title": "Phoca Cart",
+  "joomla": ["6"],
+  "prebuild": true,
+  "configuration": {
+    "siteName": "Store Lab",
+    "initialPath": "/administrator/index.php?option=com_phocacart&view=phocacartcp",
+    "template": {
+      "element": "cassiopeia",
+      "params": { "siteTitle": "Store Lab", "siteDescription": "Phoca Cart demo shop" }
+    },
+    "overlays": [
+      {
+        "key": "store-settings",
+        "kind": "component",
+        "component": "com_phocacart",
+        "fields": {
+          "params": {
+            "add_cart_method": 0,
+            "guest_checkout": 1,
+            "skip_shipping_method": 2,
+            "skip_payment_method": 2
+          }
+        }
+      }
+    ],
+    "menus": [
+      {
+        "key": "shop",
+        "title": "Shop",
+        "alias": "home",
+        "component": "com_phocacart",
+        "view": "items",
+        "home": true
+      },
+      {
+        "key": "categories",
+        "title": "Categories",
+        "component": "com_phocacart",
+        "view": "categories"
+      },
+      {
+        "key": "checkout",
+        "title": "Shopping cart",
+        "component": "com_phocacart",
+        "view": "checkout"
+      }
+    ],
+    "extensions": [
+      {
+        "url": "https://github.com/PhocaCz/PhocaCart/releases/download/6.2.0/pkg_phocacart_v6.2.0.zip",
+        "sha256": "6d37e37eb816b94fcc20aab6692ca48afc297074f365515b31dfd213bd7f7e47"
+      },
+      {
+        "url": "https://github.com/PhocaCz/PhocaCart/releases/download/6.0.0/com_phocacart_demo_data_toys_j6_v1.zip",
+        "sha256": "6329ea4622d6fb1fb8a6e8ed686ccfc076bd8ad80738151510250538f130421f"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/leading-playground/phocacart/a4bc04f5cffdaf47fad54f33ff913de675b9fe6c/examples/store-lab/storelab-1.0.0.zip",
+        "sha256": "4e1974bf1a787c953d8831e1b834f2ffd73a3b5127437a08aae73b878b566f26"
+      }
+    ]
+  }
+}

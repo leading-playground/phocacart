@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "default": "phocacart",
+  "deploys": [
+    {
+      "id": "phocacart",
+      "file": "./phocacart.json",
+      "title": "Phoca Cart",
+      "joomla": ["6"]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "publicUrl": "https://phocacart.leading.name/",
+  "brand": {
+    "name": "Store Lab",
+    "title": "Store Lab (Phoca Cart demo)",
+    "description": "Explore Phoca Cart in Joomla.",
+    "productLabel": "STORE LAB",
+    "logo": "assets/logo.png",
+    "favicon": "assets/logo.png",
+    "footer": {
+      "company": "Store Lab", "credit": "Independent Phoca Cart demo",
+      "url": "https://github.com/leading-playground/phocacart#readme"
+    },
+    "colors": {
+      "dark": { "header-start": "#0A2632", "header-end": "#143F43", "focus": "#6FF2DE" },
+      "light": { "header-start": "#E7F7F6", "header-end": "#F3FBEB", "focus": "#104F72" }
+    }
+  },
+  "features": {
+    "launchMedia": false,
+    "deployments": false, "editor": false, "database": false,
+    "phpVersion": false, "joomlaVersion": false, "settings": false,
+    "repositoryLinks": false, "guides": false, "backups": false,
+    "upload": false, "download": false, "mail": false,
+    "credentials": false, "share": false, "phpSettings": false
+  },
+  "defaults": { "phpVersion": "8.4" }
+}

@@ -73,6 +73,8 @@ jobs:
           PAGES_URL: ${{ steps.select.outputs.url }}
         run: |
           npm ci --ignore-scripts
+          # Load the demo controls in the temporary shell before upstream composition.
+          sed -i '/<head>/a\  <script defer src="./site/assets/demo.js"></script>' index.html
           node scripts/build-public-artifact.mjs compose
           node scripts/build-public-artifact.mjs snapshots --reuse-prepared
           node scripts/build-public-artifact.mjs verify
