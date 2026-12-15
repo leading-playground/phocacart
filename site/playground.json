@@ -10,7 +10,7 @@
     "favicon": "assets/logo.png",
     "footer": {
       "company": "Store Lab", "credit": "Independent Phoca Cart demo",
-      "url": "https://github.com/leading-playground/phocacart#readme"
+      "url": "https://github.com/leading-playground/phocacart/tree/main/site#readme"
     },
     "colors": {
       "dark": { "header-start": "#0A2632", "header-end": "#143F43", "focus": "#6FF2DE" },

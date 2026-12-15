@@ -1,26 +1,3 @@
-# Phoca Cart in your browser
-
-[**Open Store Lab**](https://phocacart.leading.name/) · [Build your own demo](docs/phocacart.md) · [Browse the seven site files](site/) · [Check deployment status](https://github.com/leading-playground/phocacart/actions/workflows/fork-pages.yml)
-
-**Store Lab** is an independent [Phoca Cart](https://github.com/PhocaCz/PhocaCart) demo built with [JoomEngine Playground](https://github.com/joomengine/playground). GitHub Pages serves the files. Your browser runs Joomla 6, PHP 8.4 and MariaDB. Each visitor gets a separate shop with 36 products, six categories and six manufacturers from Phoca’s [Toys catalogue](https://github.com/PhocaCz/PhocaCart/releases/tag/6.0.0).
-
-## Try the shop in two minutes
-
-1. Open [the demo](https://phocacart.leading.name/). The Joomla logo appears while the runtime loads. A fresh session opens the **Phoca Cart Control Panel**. Select **Products** to see prices, images and stock.
-2. Select the **Site** globe in the Playground toolbar. Open a product, choose **Add to Cart** and follow **Shopping cart**. Use sample data only. The demo leaves out payment and shipping methods.
-3. Use **Admin** to return to Joomla administration. To discard your changes, select **Reset site** beside **Admin** and confirm. This replaces the files and database for your local demo and reopens the control panel. Other visitors keep their own copies.
-
-## How the demo works
-
-The [site profile](site/playground.json) controls the logo, colors, footer and visible tools. The [catalogue](site/deploys/catalog.json) selects the [Phoca Cart recipe](site/deploys/phocacart.json). The recipe installs Phoca Cart 6.2.0, loads the Toys package and runs a [small installer](examples/store-lab/) during deployment. The administrator launch path and storefront home page are separate settings.
-
-One line in the [publishing workflow](.github/workflows/fork-pages.yml) loads [demo.js](site/assets/demo.js) for immediate startup and the toolbar reset. With `PLAYGROUND_FORK_PAGES=true`, the workflow checks for official engine updates every four hours. The recipe pins its three ZIPs independently.
-
-[Follow the walkthrough](docs/phocacart.md) · [Explore all settings](docs/fork-playground.md) · [Try the Kunena forum](https://kunena.leading.name/) · [Compare the Kunena setup](https://github.com/leading-playground/kunena/blob/main/docs/kunena.md)
-
-<details>
-<summary>Original JoomEngine Playground documentation and credits, including the upstream JCB defaults</summary>
-
 # JoomEngine Playground
 
 Build Joomla extensions with **Joomla Component Builder (JCB)** in your browser.
@@ -1059,5 +1036,3 @@ Joomla mail settings are preserved. Installing an extension and passing
 the integration checks does not prove every workflow of every Joomla extension is
 browser-compatible; exercise the particular component operations you plan to
 demonstrate. Browser storage, WebAssembly memory and CORS still apply.
-
-</details>

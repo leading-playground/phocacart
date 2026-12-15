@@ -1,7 +1,5 @@
 # White-label Playground and fork configuration reference
 
-[Build the Phoca Cart demo](phocacart.md) to follow this fork’s setup from the first commit to a working toy shop. [Open Store Lab](https://phocacart.leading.name/) to try the result.
-
 A fork can launch visitors straight into its own Joomla component, with its own
 deployment choices, branding and tools. Keep these files in a tracked `site/`
 directory. The official JoomEngine build supplies the browser runtime and its
