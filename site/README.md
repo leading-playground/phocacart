@@ -21,9 +21,9 @@ A fresh visit opens the **Phoca Cart Control Panel**. The **Site** button takes 
 4. Under **Settings → Secrets and variables → Actions → Variables**, add a repository variable named `PLAYGROUND_FORK_PAGES` with value `true`. An organization variable already available to this fork also works. Use `manual` if you want to publish only on demand.
 5. Once the address is ready, open **Actions** and enable **Publish fork playground**. Leave the other publishing workflows disabled.
 
-## 2. Copy the seven site files
+## 2. Copy the six site files
 
-The seven files are the runnable example. This folder also contains the guide, screenshots and installer source. The recipe already points to an immutable installer ZIP. Leave the root README and upstream documentation unchanged.
+The six files are the runnable example. This folder also contains the guide, screenshots and installer source. The recipe already points to an immutable installer ZIP. Leave the root README and upstream documentation unchanged.
 
 Install Git and curl if needed. In your fork, select **Code → HTTPS** and copy the URL. Run these commands in Bash or Git Bash from a directory where you keep projects. They assume a fresh clone.
 
@@ -34,13 +34,13 @@ cd phocacart-demo
 mkdir -p site/assets site/deploys
 source_url=https://raw.githubusercontent.com/leading-playground/phocacart/main/site
 for file in playground.json theme.css assets/logo.png assets/joomla-loader.svg \
-            assets/demo.js deploys/catalog.json deploys/phocacart.json; do
+            deploys/catalog.json deploys/phocacart.json; do
   curl -fsSL "$source_url/$file" -o "site/$file" || break
 done
 find site -type f | sort
 ```
 
-Check that all seven runtime files match the [example directory](./). Then make these changes in a text editor.
+Check that all six runtime files match the [example directory](./). Then make these changes in a text editor.
 
 | File | What to change |
 | --- | --- |
@@ -53,15 +53,21 @@ The profile sets `features.launchMedia` to `false` to hide the rocket. The `edit
 
 ## 3. Skip the countdown and put Reset beside Admin
 
-Open [`.github/workflows/fork-pages.yml`](../.github/workflows/fork-pages.yml). Find **Compose, prepare and verify the fork's site**. In its `run` block, add only the middle line below. Match the indentation of the other commands.
+Keep the upstream publishing workflow unchanged. In [site/playground.json](./playground.json), use the existing `defaults` object. This example keeps PHP 8.4.
 
-```bash
-npm ci --ignore-scripts
-sed -i '/<head>/a\  <script defer src="./site/assets/demo.js"></script>' index.html
-node scripts/build-public-artifact.mjs compose
+```json
+{
+  "defaults": {
+    "phpVersion": "8.4",
+    "immediate": true,
+    "toolbarReset": true
+  }
+}
 ```
 
-This edit loads [demo.js](./assets/demo.js) in the temporary build copy of the page. The script requests immediate startup and moves Playground’s existing reset button into the navigation group. This one command is the only difference to an existing upstream file. Retain it when you sync changes to the workflow. The first visit still downloads the runtime. To inspect the launch screen, append `?start=0` to your address.
+With automatic launch enabled, `immediate` skips the countdown. The first visit still downloads the runtime. Append `?start=0` to inspect the launch screen or `?immediate=0` to restore the countdown for one visit.
+
+`toolbarReset` places **Reset site** beside **Admin**. Keep `header`, `navigation` and `lifecycle` enabled for that control. Reset asks for confirmation before replacing the visitor’s local files and database.
 
 ## 4. Set the opening page and shop menu
 
@@ -84,11 +90,11 @@ Each entry already contains its download URL and SHA-256 checksum. The build ver
 
 ## 5. Publish the demo and test the cart
 
-From the root of your fork, review the changes and push them with a GitHub account that can update workflows.
+From the root of your fork, review the site files and push them to your fork.
 
 ```bash
 git remote -v
-git add site .github/workflows/fork-pages.yml
+git add site
 git diff --cached --stat
 git commit -m "Launch the Phoca Cart demo"
 git push origin main
@@ -132,6 +138,6 @@ When GitHub issues the certificate, turn on **Enforce HTTPS** and run the workfl
 
 With `PLAYGROUND_FORK_PAGES=true`, [the workflow](../.github/workflows/fork-pages.yml) checks the official build every four hours. It verifies the published engine and uses matching build tools to apply your site files. Compare `upstreamEngine.buildId` in the [Store Lab manifest](https://phocacart.leading.name/assets/manifest.json) with `id` in the [official build](https://playground.joomengine.org/build.json).
 
-Publishing leaves your Git history untouched. When syncing upstream workflow changes, retain the line that loads `demo.js`. Check for new stable versions of the five Phoca components separately. Verify each release and update its URL and checksum together. The Toys archive and Store Lab helper stay pinned to the tested data format.
+Publishing leaves your Git history untouched. Sync the publishing workflow directly from upstream. Check for new stable versions of the five Phoca components separately. Verify each release and update its URL and checksum together. The Toys archive and Store Lab helper stay pinned to the tested data format.
 
 [Return to Store Lab](../) · [Troubleshooting](../docs/fork-playground.md#verify-and-troubleshoot-a-fork) · [Try the Kunena forum](https://kunena.leading.name/)

@@ -25,5 +25,5 @@
     "upload": false, "download": false, "mail": false,
     "credentials": false, "share": false, "phpSettings": false
   },
-  "defaults": { "phpVersion": "8.4" }
+  "defaults": { "phpVersion": "8.4", "immediate": true, "toolbarReset": true }
 }
