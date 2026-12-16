@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "sync": true,
+  "extensions": [
+    {
+      "deploy": "phocacart",
+      "index": 0,
+      "source": {
+        "type": "github",
+        "repository": "PhocaCz/PhocaCart",
+        "asset": "pkg_phocacart_v*.zip",
+        "version": "6.2.0"
+      }
+    },
+    {
+      "deploy": "phocacart",
+      "index": 2,
+      "source": {
+        "type": "github",
+        "repository": "PhocaCz/PhocaGallery",
+        "asset": "com_phocagallery_v*.zip",
+        "version": "6.1.8"
+      }
+    },
+    {
+      "deploy": "phocacart",
+      "index": 3,
+      "source": {
+        "type": "github",
+        "repository": "PhocaCz/PhocaDownload",
+        "asset": "com_phocadownload_v*.zip",
+        "version": "6.1.8"
+      }
+    },
+    {
+      "deploy": "phocacart",
+      "index": 4,
+      "source": {
+        "type": "github",
+        "repository": "PhocaCz/PhocaRestaurantMenu",
+        "asset": "com_phocamenu_v*.zip",
+        "version": "6.1.0"
+      }
+    },
+    {
+      "deploy": "phocacart",
+      "index": 5,
+      "source": {
+        "type": "github",
+        "repository": "PhocaCz/PhocaMaps",
+        "asset": "com_phocamaps_v*.zip",
+        "version": "6.2.0"
+      }
+    }
+  ]
+}
