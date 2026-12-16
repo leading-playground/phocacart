@@ -2,14 +2,19 @@
   "schemaVersion": 1,
   "id": "phocacart",
   "title": "Phoca Cart",
-  "joomla": ["6"],
+  "joomla": [
+    "6"
+  ],
   "prebuild": true,
   "configuration": {
     "siteName": "Store Lab",
     "initialPath": "/administrator/index.php?option=com_phocacart&view=phocacartcp",
     "template": {
       "element": "cassiopeia",
-      "params": { "siteTitle": "Store Lab", "siteDescription": "Phoca Cart demo shop" }
+      "params": {
+        "siteTitle": "Store Lab",
+        "siteDescription": "Toy shop, café and local guide"
+      }
     },
     "overlays": [
       {
@@ -46,6 +51,33 @@
         "title": "Shopping cart",
         "component": "com_phocacart",
         "view": "checkout"
+      },
+      {
+        "key": "gallery",
+        "title": "Gallery",
+        "component": "com_phocagallery",
+        "view": "categories"
+      },
+      {
+        "key": "downloads",
+        "title": "Downloads",
+        "component": "com_phocadownload",
+        "view": "categories"
+      },
+      {
+        "key": "lunch",
+        "title": "Lunch menu",
+        "component": "com_phocamenu",
+        "view": "lunchmenu"
+      },
+      {
+        "key": "map",
+        "title": "Find us",
+        "component": "com_phocamaps",
+        "view": "map",
+        "query": {
+          "id": 1
+        }
       }
     ],
     "extensions": [
@@ -58,8 +90,24 @@
         "sha256": "6329ea4622d6fb1fb8a6e8ed686ccfc076bd8ad80738151510250538f130421f"
       },
       {
-        "url": "https://raw.githubusercontent.com/leading-playground/phocacart/a4bc04f5cffdaf47fad54f33ff913de675b9fe6c/examples/store-lab/storelab-1.0.0.zip",
-        "sha256": "4e1974bf1a787c953d8831e1b834f2ffd73a3b5127437a08aae73b878b566f26"
+        "url": "https://github.com/PhocaCz/PhocaGallery/releases/download/6.1.8/com_phocagallery_v6.1.8.zip",
+        "sha256": "cf1ddf098e3de7c50bc331b58ee9a8b2825b3d45c3ef7afbdd12109453bf3078"
+      },
+      {
+        "url": "https://github.com/PhocaCz/PhocaDownload/releases/download/6.1.8/com_phocadownload_v6.1.8.zip",
+        "sha256": "bdc95c08cb9c5b51f2a08bb08fdaa435c29c2e057cddabe41c0c09a704773f61"
+      },
+      {
+        "url": "https://github.com/PhocaCz/PhocaRestaurantMenu/releases/download/6.1.0/com_phocamenu_v6.1.0.zip",
+        "sha256": "663bc673f7f30aa63bba9b312965e89ce55f472e64ba2be734c0e808c44b7f1b"
+      },
+      {
+        "url": "https://github.com/PhocaCz/PhocaMaps/releases/download/6.2.0/com_phocamaps_v6.2.0.zip",
+        "sha256": "453d0ac48c723400ca4e910316a249fd59da675028578045a5da2c32383693b1"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/leading-playground/phocacart/6429e553ca2f211dae33879c7d41a504c3fd70e5/site/installer/storelab-1.2.0.zip",
+        "sha256": "9a920375925c4363c6d2e8c915f5f420b177a7fae9a5e89916ca0ad8e77ca9b6"
       }
     ]
   }

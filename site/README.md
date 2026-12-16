@@ -2,7 +2,7 @@
 
 [Open Store Lab](https://phocacart.leading.name/) · [Browse the example](https://github.com/leading-playground/phocacart/tree/main/site) · [Compare the Kunena tutorial](https://github.com/leading-playground/kunena/tree/main/site#readme)
 
-A fresh visit opens the **Phoca Cart Control Panel**. The **Site** button takes you to a populated shop. GitHub Actions prepares the shop once per build so visitors can try it without running an installer.
+A fresh visit opens the **Phoca Cart Control Panel**. The **Site** button takes you to a populated shop with a gallery, download library, café and map. GitHub Actions prepares the shop once per build so visitors can try it without running an installer.
 
 ![Phoca Cart Control Panel with the Playground toolbar](screenshots/admin.png)
 
@@ -10,14 +10,16 @@ A fresh visit opens the **Phoca Cart Control Panel**. The **Site** button takes 
 
 1. Open [the demo](https://phocacart.leading.name/). The Joomla logo appears while the runtime loads. A fresh session opens the **Phoca Cart Control Panel**. Select **Products** to see prices, images and stock.
 2. Select the **Site** globe in the Playground toolbar. Open a product, choose **Add to Cart** and follow **Shopping cart**. Use sample data only. The demo leaves out payment and shipping methods.
-3. Use **Admin** to return to Joomla administration. To discard your changes, select **Reset site** beside **Admin** and confirm. This replaces the files and database for your local demo and reopens the control panel. Other visitors keep their own copies.
+3. Open **Gallery → Toy showcase** to see six product photos. Under **Downloads → Toy resources**, try the price list and wish list. Choose **Lunch menu** to see the café and **Find us** for a map of the three fictional locations.
+4. Use **Admin** to return to Joomla administration. To discard your changes, select **Reset site** beside **Admin** and confirm. This replaces the files and database for your local demo and reopens the control panel. Other visitors keep their own copies.
 
 ## 1. Create your fork
 
 1. Sign in to GitHub and [fork JoomEngine Playground](https://github.com/joomengine/playground/fork). Choose the owner, name the fork `phocacart-demo` and keep `main` as the default branch. You can work directly on `main`.
-2. In your fork, open **Actions** and enable workflows if prompted. Open **Publish fork playground** and select **Enable workflow** if GitHub offers it.
-3. In **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the source.
+2. In **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the source.
+3. For a custom domain, complete the domain and HTTPS steps in section 6 before enabling Actions. If your organisation supplies the publishing variable, check its value before enabling any workflow.
 4. Under **Settings → Secrets and variables → Actions → Variables**, add a repository variable named `PLAYGROUND_FORK_PAGES` with value `true`. An organization variable already available to this fork also works. Use `manual` if you want to publish only on demand.
+5. Once the address is ready, open **Actions** and enable **Publish fork playground**. Leave the other publishing workflows disabled.
 
 ## 2. Copy the seven site files
 
@@ -66,13 +68,17 @@ This edit loads [demo.js](./assets/demo.js) in the temporary build copy of the p
 [The catalogue](./deploys/catalog.json) chooses `phocacart` for Joomla 6. In the [recipe](./deploys/phocacart.json), keep `prebuild` set to `true`. Under `configuration`, two settings control what people see.
 
 - `initialPath` opens `/administrator/index.php?option=com_phocacart&view=phocacartcp` on a fresh launch.
-- `menus` makes **Shop** the Joomla home page with `component: com_phocacart`, `view: items` and `home: true`. The other entries link to **Categories** and **Shopping cart**.
+- `menus` makes **Shop** the Joomla home page with `component: com_phocacart`, `view: items` and `home: true`. The other entries link to **Categories**, **Shopping cart**, **Gallery** and **Downloads**. The two library links use the respective component’s `categories` view. **Lunch menu** opens the `lunchmenu` view of `com_phocamenu`. **Find us** opens the `map` view of `com_phocamaps` with `query.id` set to 1.
 
-Leave the three packages in `configuration.extensions` in this order.
+Leave the seven packages in `configuration.extensions` in this order.
 
 1. [Phoca Cart 6.2.0](https://github.com/PhocaCz/PhocaCart/releases/tag/6.2.0) installs the shop.
 2. [Phoca’s Joomla 6 Toys package](https://github.com/PhocaCz/PhocaCart/releases/tag/6.0.0) stages the sample data and images.
-3. The [Store Lab installer](installer/) imports the catalogue during the build and removes the temporary Phoca Install component. It skips the sample payment and shipping methods.
+3. [Phoca Gallery 6.1.8](https://github.com/PhocaCz/PhocaGallery/releases/tag/6.1.8) provides the showcase.
+4. [Phoca Download 6.1.8](https://github.com/PhocaCz/PhocaDownload/releases/tag/6.1.8) provides the file library.
+5. [Phoca Restaurant Menu Lite 6.1.0](https://github.com/PhocaCz/PhocaRestaurantMenu/releases/tag/6.1.0) displays the lunch menu.
+6. [Phoca Maps 6.2.0](https://github.com/PhocaCz/PhocaMaps/releases/tag/6.2.0) provides the map.
+7. The [Store Lab installer](installer/) imports the catalogue during the build and removes the temporary Phoca Install component. It also creates the photo album and two text files from the product data, adds seven café items and creates three map markers. It skips the sample payment and shipping methods.
 
 Each entry already contains its download URL and SHA-256 checksum. The build verifies that the prepared site can reopen before it publishes.
 
@@ -98,6 +104,20 @@ Open **Luna**, choose **Add to Cart** and select **Shopping cart**. Check that o
 
 ![The shopping cart with a sample toy](screenshots/cart.png)
 
+Open **Gallery → Toy showcase**. Each of the six photos represents a different shop category.
+
+![Product photos in Phoca Gallery](screenshots/gallery.png)
+
+Open **Downloads → Toy resources** for the generated price list and printable wish list.
+
+![Toy resources in Phoca Download](screenshots/downloads.png)
+
+Open **Lunch menu**. Look for the grilled chicken roll, butternut bowl and iced rooibos.
+
+![Courtyard Café lunch menu](screenshots/lunch.png)
+
+**Find us** shows three fictional locations in Windhoek. Select a marker to see its description. The map uses OpenStreetMap tiles, which need an internet connection.
+
 Choose **Admin** to return to Joomla administration. Select **Reset site** beside **Admin**. Choose **Cancel** to keep your work or confirm **Reset site** to replace this local demo’s files and database. After a reset, the control panel reopens and the cart is empty. You can use the same control to load the latest published demo when the browser resumes an older saved copy.
 
 ## 6. Connect an optional custom domain
@@ -112,6 +132,6 @@ When GitHub issues the certificate, turn on **Enforce HTTPS** and run the workfl
 
 With `PLAYGROUND_FORK_PAGES=true`, [the workflow](../.github/workflows/fork-pages.yml) checks the official build every four hours. It verifies the published engine and uses matching build tools to apply your site files. Compare `upstreamEngine.buildId` in the [Store Lab manifest](https://phocacart.leading.name/assets/manifest.json) with `id` in the [official build](https://playground.joomengine.org/build.json).
 
-Publishing leaves your Git history untouched. When syncing upstream workflow changes, retain the line that loads `demo.js`. Upgrade the three packages separately by reviewing their compatibility and updating each changed URL and checksum together.
+Publishing leaves your Git history untouched. When syncing upstream workflow changes, retain the line that loads `demo.js`. Check for new stable versions of the five Phoca components separately. Verify each release and update its URL and checksum together. The Toys archive and Store Lab helper stay pinned to the tested data format.
 
 [Return to Store Lab](../) · [Troubleshooting](../docs/fork-playground.md#verify-and-troubleshoot-a-fork) · [Try the Kunena forum](https://kunena.leading.name/)
