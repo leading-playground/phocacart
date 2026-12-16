@@ -1,0 +1,21 @@
+name: Request the first fork sync
+on:
+  push:
+    branches: ['preview/verified-fork-maintenance']
+    paths: ['.github/workflows/request-first-sync.yml']
+permissions:
+  actions: write
+  contents: read
+jobs:
+  sync:
+    if: github.repository == 'leading-playground/phocacart' && github.event.before == '039357ea06fe2b15af52ce36eba0a4aa1ec3e2fa' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Request the existing upstream sync on the synced commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/leading-playground/phocacart/git/ref/heads/main --jq .object.sha)" = "17a52b0d435177e565dc5bc6785862633d6fe75e"
+          test "$(gh api repos/joomengine/playground/git/ref/heads/main --jq .object.sha)" = "d0fe76afccf17a57ed66f671ef182fe98d052777"
+          gh workflow run fork-sync.yml --repo leading-playground/phocacart --ref main
