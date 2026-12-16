@@ -82,27 +82,27 @@
     ],
     "extensions": [
       {
-        "url": "https://github.com/PhocaCz/PhocaCart/releases/download/6.2.0/pkg_phocacart_v6.2.0.zip",
+        "url": "https://raw.githubusercontent.com/leading-playground/phocacart/704a6d67203aa710a98109037a5c780a3fef3ec5/site/packages/6d37e37eb816b94fcc20aab6692ca48afc297074f365515b31dfd213bd7f7e47.zip",
         "sha256": "6d37e37eb816b94fcc20aab6692ca48afc297074f365515b31dfd213bd7f7e47"
       },
       {
-        "url": "https://github.com/PhocaCz/PhocaCart/releases/download/6.0.0/com_phocacart_demo_data_toys_j6_v1.zip",
+        "url": "https://raw.githubusercontent.com/leading-playground/phocacart/704a6d67203aa710a98109037a5c780a3fef3ec5/site/packages/6329ea4622d6fb1fb8a6e8ed686ccfc076bd8ad80738151510250538f130421f.zip",
         "sha256": "6329ea4622d6fb1fb8a6e8ed686ccfc076bd8ad80738151510250538f130421f"
       },
       {
-        "url": "https://github.com/PhocaCz/PhocaGallery/releases/download/6.1.8/com_phocagallery_v6.1.8.zip",
+        "url": "https://raw.githubusercontent.com/leading-playground/phocacart/704a6d67203aa710a98109037a5c780a3fef3ec5/site/packages/cf1ddf098e3de7c50bc331b58ee9a8b2825b3d45c3ef7afbdd12109453bf3078.zip",
         "sha256": "cf1ddf098e3de7c50bc331b58ee9a8b2825b3d45c3ef7afbdd12109453bf3078"
       },
       {
-        "url": "https://github.com/PhocaCz/PhocaDownload/releases/download/6.1.8/com_phocadownload_v6.1.8.zip",
+        "url": "https://raw.githubusercontent.com/leading-playground/phocacart/704a6d67203aa710a98109037a5c780a3fef3ec5/site/packages/bdc95c08cb9c5b51f2a08bb08fdaa435c29c2e057cddabe41c0c09a704773f61.zip",
         "sha256": "bdc95c08cb9c5b51f2a08bb08fdaa435c29c2e057cddabe41c0c09a704773f61"
       },
       {
-        "url": "https://github.com/PhocaCz/PhocaRestaurantMenu/releases/download/6.1.0/com_phocamenu_v6.1.0.zip",
+        "url": "https://raw.githubusercontent.com/leading-playground/phocacart/704a6d67203aa710a98109037a5c780a3fef3ec5/site/packages/663bc673f7f30aa63bba9b312965e89ce55f472e64ba2be734c0e808c44b7f1b.zip",
         "sha256": "663bc673f7f30aa63bba9b312965e89ce55f472e64ba2be734c0e808c44b7f1b"
       },
       {
-        "url": "https://github.com/PhocaCz/PhocaMaps/releases/download/6.2.0/com_phocamaps_v6.2.0.zip",
+        "url": "https://raw.githubusercontent.com/leading-playground/phocacart/704a6d67203aa710a98109037a5c780a3fef3ec5/site/packages/453d0ac48c723400ca4e910316a249fd59da675028578045a5da2c32383693b1.zip",
         "sha256": "453d0ac48c723400ca4e910316a249fd59da675028578045a5da2c32383693b1"
       },
       {
