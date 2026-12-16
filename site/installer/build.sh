@@ -6,6 +6,7 @@ trap 'rm -rf "$work"' EXIT
 export TZ=UTC
 install -m 0644 files_storelab.xml script.php "$work/"
 touch -t 202601010000 "$work/"*
-(cd "$work" && zip -q -0 -X storelab-1.0.0.zip files_storelab.xml script.php)
-mv "$work/storelab-1.0.0.zip" .
-sha256sum storelab-1.0.0.zip
+package=storelab-1.2.0.zip
+(cd "$work" && zip -q -0 -X "$package" files_storelab.xml script.php)
+mv "$work/$package" .
+sha256sum "$package"
