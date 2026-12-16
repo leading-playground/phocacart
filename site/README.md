@@ -19,7 +19,7 @@ A fresh visit opens the **Phoca Cart Control Panel**. The **Site** button takes 
 2. In **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the source.
 3. For a custom domain, complete the domain and HTTPS steps in section 6 before enabling Actions. If your organisation supplies the publishing variable, check its value before enabling any workflow.
 4. Under **Settings → Secrets and variables → Actions → Variables**, add a repository variable named `PLAYGROUND_FORK_PAGES` with value `true`. An organization variable already available to this fork also works. Use `manual` if you want to publish only on demand.
-5. Once the address is ready, open **Actions** and enable **Publish fork playground**. Leave the other publishing workflows disabled.
+5. Once the address is ready, open **Actions** and enable **Publish fork playground**. The optional maintenance workflows are described below.
 
 ## 2. Copy the six site files
 
@@ -76,7 +76,7 @@ With automatic launch enabled, `immediate` skips the countdown. The first visit 
 - `initialPath` opens `/administrator/index.php?option=com_phocacart&view=phocacartcp` on a fresh launch.
 - `menus` makes **Shop** the Joomla home page with `component: com_phocacart`, `view: items` and `home: true`. The other entries link to **Categories**, **Shopping cart**, **Gallery** and **Downloads**. The two library links use the respective component’s `categories` view. **Lunch menu** opens the `lunchmenu` view of `com_phocamenu`. **Find us** opens the `map` view of `com_phocamaps` with `query.id` set to 1.
 
-Leave the seven packages in `configuration.extensions` in this order.
+Leave the seven packages in `configuration.extensions` in this order. The versions below describe the original demo. The recipe lists the current downloads.
 
 1. [Phoca Cart 6.2.0](https://github.com/PhocaCz/PhocaCart/releases/tag/6.2.0) installs the shop.
 2. [Phoca’s Joomla 6 Toys package](https://github.com/PhocaCz/PhocaCart/releases/tag/6.0.0) stages the sample data and images.
@@ -138,6 +138,10 @@ When GitHub issues the certificate, turn on **Enforce HTTPS** and run the workfl
 
 With `PLAYGROUND_FORK_PAGES=true`, [the workflow](../.github/workflows/fork-pages.yml) checks the official build every four hours. It verifies the published engine and uses matching build tools to apply your site files. Compare `upstreamEngine.buildId` in the [Store Lab manifest](https://phocacart.leading.name/assets/manifest.json) with `id` in the [official build](https://playground.joomengine.org/build.json).
 
-Publishing leaves your Git history untouched. Sync the publishing workflow directly from upstream. Check for new stable versions of the five Phoca components separately. Verify each release and update its URL and checksum together. The Toys archive and Store Lab helper stay pinned to the tested data format.
+To opt in alongside the six runtime files, copy [site/updates.json](updates.json) and [site/acceptance.json](acceptance.json). With `PLAYGROUND_FORK_PAGES=true`, enable **Refresh fork extensions** and **Sync fork with Playground** once those upstream workflows reach your fork.
+
+The validated baseline is in [packages/](packages/). Builds check the SHA-256 of each archived ZIP and reuse matching demo ZIPs in `site/installer/`. Refresh runs check GitHub releases for Cart, Gallery, Download, Restaurant Menu and Maps daily for stable updates. The Toys data and Store Lab helper stay pinned. A temporary checkout must restore the demo, show **Phoca Cart Control Panel** in Admin and **Shopping cart** on Site, then return to Admin after Reset. Only passing changes reach `main` and trigger publication. A failed candidate leaves the working version in place.
+
+With `"sync": true`, the fork checks upstream `main` every four hours and preserves `site/`. Set `PLAYGROUND_FORK_SYNC=false` to stop scheduled merges. For workflow changes, sync manually or supply the `PLAYGROUND_SYNC_TOKEN` secret with Contents and Workflows write access.
 
 [Return to Store Lab](../) · [Troubleshooting](../docs/fork-playground.md#verify-and-troubleshoot-a-fork) · [Try the Kunena forum](https://kunena.leading.name/)
