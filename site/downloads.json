@@ -1,0 +1,40 @@
+{
+  "placement": "both",
+  "extensions": [
+    {
+      "deploy": "phocacart",
+      "index": 0,
+      "name": "Phoca Cart",
+      "url": "https://github.com/PhocaCz/PhocaCart/releases/download/6.2.0/pkg_phocacart_v6.2.0.zip",
+      "sha256": "6d37e37eb816b94fcc20aab6692ca48afc297074f365515b31dfd213bd7f7e47"
+    },
+    {
+      "deploy": "phocacart",
+      "index": 2,
+      "name": "Phoca Gallery",
+      "url": "https://github.com/PhocaCz/PhocaGallery/releases/download/6.1.8/com_phocagallery_v6.1.8.zip",
+      "sha256": "cf1ddf098e3de7c50bc331b58ee9a8b2825b3d45c3ef7afbdd12109453bf3078"
+    },
+    {
+      "deploy": "phocacart",
+      "index": 3,
+      "name": "Phoca Download",
+      "url": "https://github.com/PhocaCz/PhocaDownload/releases/download/6.1.8/com_phocadownload_v6.1.8.zip",
+      "sha256": "bdc95c08cb9c5b51f2a08bb08fdaa435c29c2e057cddabe41c0c09a704773f61"
+    },
+    {
+      "deploy": "phocacart",
+      "index": 4,
+      "name": "Phoca Restaurant Menu Lite",
+      "url": "https://github.com/PhocaCz/PhocaRestaurantMenu/releases/download/6.1.0/com_phocamenu_v6.1.0.zip",
+      "sha256": "663bc673f7f30aa63bba9b312965e89ce55f472e64ba2be734c0e808c44b7f1b"
+    },
+    {
+      "deploy": "phocacart",
+      "index": 5,
+      "name": "Phoca Maps",
+      "url": "https://github.com/PhocaCz/PhocaMaps/releases/download/6.2.0/com_phocamaps_v6.2.0.zip",
+      "sha256": "453d0ac48c723400ca4e910316a249fd59da675028578045a5da2c32383693b1"
+    }
+  ]
+}
