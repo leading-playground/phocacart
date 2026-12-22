@@ -9,7 +9,7 @@
         "type": "github",
         "repository": "PhocaCz/PhocaCart",
         "asset": "pkg_phocacart_v*.zip",
-        "version": "6.2.0"
+        "version": "6.2.1"
       }
     },
     {
@@ -19,7 +19,7 @@
         "type": "github",
         "repository": "PhocaCz/PhocaGallery",
         "asset": "com_phocagallery_v*.zip",
-        "version": "6.1.8"
+        "version": "6.1.9"
       }
     },
     {
@@ -29,7 +29,7 @@
         "type": "github",
         "repository": "PhocaCz/PhocaDownload",
         "asset": "com_phocadownload_v*.zip",
-        "version": "6.1.8"
+        "version": "6.1.9"
       }
     },
     {
